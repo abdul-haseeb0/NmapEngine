@@ -4,29 +4,32 @@
   <img src="https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/Nmap-Required-green?style=for-the-badge&logo=linux&logoColor=white" />
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/UI-TrueColor-purple?style=for-the-badge" />
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" />
 </p>
 
-> **Stop memorizing Nmap flags. Just pick a scan and fire.**
+> **Stop memorizing Nmap flags. Pick a target, pick a scan, export the report.**
 
-NmapEngine is a Python-powered Nmap automation engine that eliminates repetitive command-line usage by providing predefined scan profiles with a clean, menu-driven interface. Select your scan type, enter your target, and let the engine do the rest — no flags, no syntax headaches.
+NmapEngine is a Python-powered Nmap automation engine that replaces repetitive command-line usage with predefined scan profiles and a clean, menu-driven interface. Lock in a target once, run as many scans as you like against it, and export polished HTML or Markdown reports with a single keypress.
 
 ---
 
 ## ✨ Features
 
 - 🎯 **Predefined Scan Profiles** — Common Nmap scans pre-configured and ready to use
-- 📋 **Interactive Menu System** — Navigate scans with simple numbered selections
-- 🌐 **Flexible Targeting** — Supports single IPs, subnet ranges (CIDR), and IP ranges
-- ⚡ **One-Click Execution** — No manual flag entry; scans launch instantly after target input
-- 🖨️ **Clean Output** — Nmap results displayed in a readable, structured format
-- 🔄 **Session Loop** — Run multiple scans in one session without restarting the tool
+- 🌐 **Multi-Target Input** — Single IPs (IPv4/IPv6), CIDR subnets, octet ranges, domains, comma/space-separated lists, and `.txt` host files
+- 🛡️ **Input Validation** — Every target is validated, and flag-injection attempts (e.g. `-oN`, `--script`) are blocked
+- 📌 **Persistent Active Target** — Set your target once and reuse it across scan modules, with a live status bar and a menu option to switch anytime
+- 🧩 **Structured Result Parsing** — Host status, MAC/vendor, OS guesses, open/filtered ports, service versions, and NSE script results, parsed from Nmap's XML output
+- 📜 **Full Raw Output Included** — The complete raw Nmap output follows the structured view, so no detail is lost
+- 📄 **HTML & Markdown Reports** — Dark-mode HTML and clean Markdown exports saved to `reports/` with one keypress
+- 🎨 **Zero-Dependency TrueColor UI** — Native 24-bit ANSI colors on Windows and Linux with automatic TTY detection (no `colorama`)
+- 🔁 **Streamlined Workflow** — Banner shows only on launch, and an action bar after each scan offers export, re-run, or return to menu
+- 💪 **Resilient by Design** — Handles `Ctrl+C`, timeouts, missing Nmap binaries, and privilege errors without crashing
 
 ---
 
 ## 📋 Available Scan Profiles
-
-## Available Scan Profiles
 
 | # | Scan Profile            | Description                                                                                            |
 | - | ----------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -39,8 +42,6 @@ NmapEngine is a Python-powered Nmap automation engine that eliminates repetitive
 | 7 | **Aggressive Scan**     | Comprehensive scan including OS detection, version detection, NSE scripts, and traceroute (`-A`)       |
 | 8 | **Vulnerability Scan**  | Execute Nmap NSE vulnerability scripts against the target (`--script vuln`)                            |
 | 9 | **Web Technology Scan** | Enumerate web technologies, HTTP headers, page titles, and common web resources using NSE HTTP scripts |
-| 0 | **Exit**                | Exit the application                                                                                   |
-
 
 > Scan options may vary based on your version. Run the tool to see the full live menu.
 
@@ -49,50 +50,106 @@ NmapEngine is a Python-powered Nmap automation engine that eliminates repetitive
 ## 🚀 Demo
 
 ```
-███████╗███╗   ███╗ █████╗ ██████╗    ███████╗███╗   ██╗ ██████╗ ██╗███╗   ██╗███████╗
-████╗  ██║████╗ ████║██╔══██╗██╔══██╗   ██╔════╝████╗  ██║██╔════╝ ██║████╗  ██║██╔════╝
-██╔██╗ ██║██╔████╔██║███████║██████╔╝   █████╗  ██╔██╗ ██║██║  ███╗██║██╔██╗ ██║█████╗
-██║╚██╗██║██║╚██╔╝██║██╔══██║██╔═══╝    ██╔══╝  ██║╚██╗██║██║   ██║██║██║╚██╗██║██╔══╝
-██║ ╚████║██║ ╚═╝ ██║██║  ██║██║        ███████╗██║ ╚████║╚██████╔╝██║██║ ╚████║███████╗
-╚═╝  ╚═══╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝        ╚══════╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝╚═╝  ╚═══╝╚══════╝
+ NmapEngine — Network Intelligence Suite
 
-                           Network Intelligence Suite
-
-
-AVAILABLE SCANNING MODULES
+ Active Target: scanme.nmap.org                      [ T ] Change Target
 ------------------------------------------------------------
 
-[1] Ping Scan               |  [2] Service Detection
-[3] OS Detection            |  [4] Vulnerability Scan
-[5] Aggressive Scan         |  [6] SYN Stealth Scan
-[7] Web Tech Scan           |  [8] UDP Port Scan
-[9] Fast Triage Scan        |
+[1] Ping Scan               |  [2] Fast Scan
+[3] SYN Stealth Scan        |  [4] Service Detection
+[5] OS Detection            |  [6] UDP Scan
+[7] Aggressive Scan         |  [8] Vulnerability Scan
+[9] Web Tech Scan           |
+
+[T] Change Target           |  [0] Exit
 
 ------------------------------------------------------------
 
-[10] Exit Framework
-
-------------------------------------------------------------
-
-nmap-engine > Select a module [1-10]: 2
-
-Target > scanme.nmap.org
+nmap-engine > Select a module: 4
 
 [*] Starting Service Detection Scan...
 [*] Command: nmap -sV scanme.nmap.org
+
+HOST   scanme.nmap.org  (up)
 
 PORT      STATE SERVICE VERSION
 22/tcp    open  ssh     OpenSSH
 80/tcp    open  http    Apache httpd
 
-Service Info:
-- SSH detected on port 22
-- HTTP detected on port 80
-
 [✓] Scan completed successfully.
 
-nmap-engine > Press ENTER to return to menu...
+[H] Export HTML   [M] Export Markdown   [R] Re-run   [Enter] Main Menu
 ```
+
+---
+
+## 🎯 Target Input
+
+NmapEngine accepts a wide range of target formats. All input is validated before it ever reaches Nmap.
+
+| Format                  | Example                                  |
+| ----------------------- | ---------------------------------------- |
+| Single IPv4             | `192.168.1.1`                            |
+| Single IPv6             | `2001:db8::1`                            |
+| Octet range             | `192.168.1.1-50`                         |
+| Subnet (CIDR)           | `192.168.1.0/24`                         |
+| Domain / hostname       | `example.com`                            |
+| Comma-separated list    | `192.168.1.1, 192.168.1.5, example.com`  |
+| Space-separated list    | `192.168.1.1 192.168.1.5 example.com`    |
+| `.txt` host file        | `targets.txt`                            |
+
+### `.txt` Host Files
+
+Provide a path to a text file with one host per line. Empty lines and `#` comments are ignored:
+
+```
+# Web servers
+192.168.1.10
+192.168.1.11
+
+# Internal subnet
+10.0.0.0/24
+```
+
+### Input Safety
+
+Targets that look like Nmap flags or contain injection attempts (for example `-oN out.txt` or `--script ...`) are rejected, so a typed target can never alter the scan command.
+
+---
+
+## 📌 Persistent Active Target
+
+Once you set a target, it stays active across every scan module. A live status bar shows the current target at all times, so you can run Ping → Service Detection → Vulnerability Scan against the same host without retyping anything. Use the **Change Target** menu option whenever you want to switch.
+
+---
+
+## 📊 Results & Reports
+
+### Structured Output
+
+NmapEngine runs Nmap with XML output under the hood and parses it into a readable summary covering:
+
+- Host status (up/down)
+- MAC address and vendor
+- OS guesses
+- Open and filtered ports
+- Service names and versions
+- NSE script results
+
+The complete raw Nmap output is printed after the structured view, so nothing is ever hidden.
+
+### Exports
+
+After each scan, an action bar lets you save the results:
+
+| Key   | Action                                            |
+| ----- | ------------------------------------------------- |
+| `H`   | Export a dark-mode, NmapEngine-branded **HTML** report |
+| `M`   | Export a clean **Markdown** report                |
+| `R`   | Re-run the same scan                              |
+| Enter | Return to the main menu                           |
+
+Reports are saved to the `reports/` directory in the project root.
 
 ---
 
@@ -101,6 +158,7 @@ nmap-engine > Press ENTER to return to menu...
 - Python **3.8+**
 - [Nmap](https://nmap.org/download.html) installed and available in system `PATH`
 - `python-nmap` library
+- A terminal with 24-bit TrueColor support (Windows Terminal, most modern Linux/macOS terminals). Colors are disabled automatically when output isn't a TTY.
 
 ---
 
@@ -134,27 +192,26 @@ pip install -r requirements.txt
 ## ▶️ Usage
 
 ```bash
-python nmapengine.py
+python main.py
 ```
 
-> **Note:** Some scan types (e.g., OS Detection, SYN Scan) require **root/administrator privileges**.
+> **Note:** Some scan types (e.g., OS Detection, SYN Scan) require **root/administrator privileges**. If they're missing, NmapEngine tells you instead of crashing.
 
 ```bash
 # Linux / macOS
-sudo python nmapengine.py
+sudo python main.py
 
 # Windows (run terminal as Administrator)
-python nmapengine.py
+python main.py
 ```
 
-### Supported Target Formats
+### Typical Workflow
 
-| Format | Example |
-|--------|---------|
-| Single IP | `192.168.1.1` |
-| IP Range | `192.168.1.1-50` |
-| Subnet (CIDR) | `192.168.1.0/24` |
-| Hostname | `example.com` |
+1. Launch the tool and set your **target**
+2. Pick a **scan module** from the menu
+3. Review the structured results and raw output
+4. Press `H` or `M` to **export**, `R` to **re-run**, or Enter to go back
+5. Run more scans on the same target, or switch targets from the menu
 
 ---
 
@@ -163,13 +220,13 @@ python nmapengine.py
 ```
 NmapEngine/
 │
-├── main.py                    # Application entry point
+├── main.py                    # Application entry point & CLI workflow
 ├── LICENSE
 ├── README.md
 │
 ├── core/
 │   ├── __init__.py
-│   └── base_scanner.py        # Base scanner class & shared logic
+│   └── base_scanner.py        # Base scanner class, XML capture & result parsing
 │
 ├── scans/
 │   ├── __init__.py
@@ -183,21 +240,27 @@ NmapEngine/
 │   ├── vuln_scanner.py        # NSE vulnerability scans
 │   └── web_tech_scan.py       # Web enumeration & HTTP NSE scripts
 │
-└── utils/
-    ├── __init__.py
-    └── ui.py                  # Banner, colors, menus, output formatting
+├── utils/
+│   ├── __init__.py
+│   ├── ui.py                  # Banner, menus, status bar, output formatting
+│   ├── theme.py               # Zero-dependency 24-bit ANSI TrueColor theme
+│   ├── validator.py           # Target validation & .txt host file parsing
+│   └── exporter.py            # HTML & Markdown report generation
+│
+└── reports/                   # Exported HTML & Markdown reports
 ```
 
 ---
 
 ## ⚙️ How It Works
 
-1. The tool launches and displays the **interactive scan menu**
-2. User selects a **scan number** from the menu
-3. User enters a **target** (IP, range, or subnet)
-4. NmapEngine constructs the appropriate `nmap` command and executes it via Python
-5. Output is parsed and displayed in a clean, readable format
-6. The menu loops — allowing the user to run additional scans or exit
+1. The tool launches and shows the banner and **interactive scan menu**
+2. You set an **active target** (IP, range, subnet, domain, list, or `.txt` file)
+3. `validator.py` checks the input and blocks anything that looks like flag injection
+4. You pick a **scan module**, and NmapEngine builds the `nmap` command and runs it with XML output captured
+5. `base_scanner.py` parses the XML into a structured summary, then prints the full raw output
+6. The action bar lets you **export** (HTML/Markdown) via `exporter.py`, **re-run**, or return to the menu
+7. The active target persists, so you can chain scans or switch targets at any time
 
 ---
 
